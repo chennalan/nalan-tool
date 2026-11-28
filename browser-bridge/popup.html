@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NALAN 数据采集桥</title>
+<style>
+body{width:320px;margin:0;padding:18px;background:#15181e;color:#f2f3f5;font:13px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+h1{font-size:16px;margin:0 0 5px}p{color:#aeb5c0;margin:0 0 14px}
+button{width:100%;padding:10px;border:0;border-radius:8px;background:#d7ad65;color:#20190f;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+#status{margin-top:12px;padding:10px;border:1px solid #343b46;border-radius:8px;color:#cbd0d8;white-space:pre-wrap;min-height:40px}
+small{display:block;color:#87909d;margin-top:12px}
+</style>
+</head>
+<body>
+<h1>NALAN 浏览器数据采集桥</h1>
+<p>在已登录的运营后台页面，主动读取页面可见指标。不读取 Cookie、密码或隐藏接口。</p>
+<button id="capture">读取当前页面并导出 JSON</button>
+<div id="status">等待操作。请先打开平台的数据总览或作品列表页面。</div>
+<small>只读取当前标签页；导出文件由你自行导入 NALAN 工作台。</small>
+<script src="popup.js"></script>
+</body>
+</html>
