@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "NALAN 浏览器数据采集桥",
+  "version": "1.0.0",
+  "description": "在用户主动点击时，提取当前运营后台页面上可见的经营指标并导出为 NALAN JSON 文件。",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "采集当前运营后台数据",
+    "default_popup": "popup.html"
+  }
+}
