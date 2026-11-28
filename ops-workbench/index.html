@@ -36,7 +36,8 @@ const platforms=[['douyin','抖音','https://compass.jinritemai.com/'],['xiaohon
 const today=()=>new Date().toISOString().slice(0,10),uid=()=>Math.random().toString(36).slice(2,10);
 const fresh=()=>({version:1,tasks:[],drafts:[],metrics:[],snapshots:[],accounts:[],settings:{workspaceName:'我的运营空间'}});
 let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh();}catch{data=fresh();}
-if(!data||data.version!==1||!Array.isArray(data.tasks)||!Array.isArray(data.drafts)||!Array.isArray(data.metrics))data=fresh();\nif(!Array.isArray(data.snapshots))data.snapshots=[];
+if(!data||data.version!==1||!Array.isArray(data.tasks)||!Array.isArray(data.drafts)||!Array.isArray(data.metrics))data=fresh();
+if(!Array.isArray(data.snapshots))data.snapshots=[];
 let page='overview';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -120,7 +121,8 @@ $('view').onclick=async e=>{
  if(a==='new-metric'){page='metrics';render();return}
  if(a==='go-tasks'){page='tasks';render();return}
  if(a==='backup'){backup();return}
- if(a==='restore'){$('importFile').accept='.json,application/json';$('importFile').dataset.kind='json';$('importFile').click();return}\n if(a==='import-capture'){$('importFile').accept='.json,application/json';$('importFile').dataset.kind='capture';$('importFile').click();return}
+ if(a==='restore'){$('importFile').accept='.json,application/json';$('importFile').dataset.kind='json';$('importFile').click();return}
+ if(a==='import-capture'){$('importFile').accept='.json,application/json';$('importFile').dataset.kind='capture';$('importFile').click();return}
  if(a==='import-csv'){$('importFile').accept='.csv,text/csv';$('importFile').dataset.kind='csv';$('importFile').click();return}
  if(a==='export-csv'){exportCSV();return}
  if(a==='clear-all'){if(confirm('确定清空此浏览器中的全部工作台数据？建议先导出备份。')){data=fresh();save();render();toast('本地数据已清空')}return}
