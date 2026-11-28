@@ -1,12 +1,12 @@
 const $ = (id) => document.getElementById(id);
 const supportedHosts = [
-  /(^|\\.)ark\\.xiaohongshu\\.com$/,
-  /(^|\\.)compass\\.jinritemai\\.com$/,
-  /(^|\\.)creator\\.douyin\\.com$/,
-  /(^|\\.)channels\\.weixin\\.qq\\.com$/,
-  /(^|\\.)mp\\.weixin\\.qq\\.com$/,
-  /(^|\\.)myseller\\.taobao\\.com$/,
-  /(^|\\.)sycm\\.taobao\\.com$/
+  /(^|\.)ark\.xiaohongshu\.com$/,
+  /(^|\.)compass\.jinritemai\.com$/,
+  /(^|\.)creator\.douyin\.com$/,
+  /(^|\.)channels\.weixin\.qq\.com$/,
+  /(^|\.)mp\.weixin\.qq\.com$/,
+  /(^|\.)myseller\.taobao\.com$/,
+  /(^|\.)sycm\.taobao\.com$/
 ];
 function platformOf(host){
   if(host.includes("xiaohongshu"))return "xiaohongshu";
@@ -26,7 +26,7 @@ $("capture").addEventListener("click", async () => {
     const [result]=await chrome.scripting.executeScript({
       target:{tabId:tab.id},
       func:()=>{
-        const raw=(document.body?.innerText||"").split(/\\r?\\n/).map(s=>s.trim()).filter(Boolean);
+        const raw=(document.body?.innerText||"").split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
         const labels=[
           ["支付金额","payment_amount"],["支付订单数","paid_orders"],["商品点击人数","product_click_users"],
           ["退款金额(支付时间)","refund_amount"],["退款率(支付时间)","refund_rate"],["支付转化率","conversion_rate"],
@@ -43,7 +43,7 @@ $("capture").addEventListener("click", async () => {
           for(const [label,key] of labels){
             if(raw[i]===label||raw[i].startsWith(label+" ")){
               let value=raw[i].slice(label.length).trim();
-              if(!value){for(let j=i+1;j<Math.min(raw.length,i+4);j++){if(/^(?:¥|￥)?-?[\\d,]+(?:\\.\\d+)?%?$/.test(raw[j])){value=raw[j];break;}}}
+              if(!value){for(let j=i+1;j<Math.min(raw.length,i+4);j++){if(/^(?:¥|￥)?-?[\d,]+(?:\.\d+)?%?$/.test(raw[j])){value=raw[j];break;}}}
               if(value&&!found.some(x=>x.label===label))found.push({label,key,value});
             }
           }
